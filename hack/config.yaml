@@ -1,0 +1,15 @@
+
+# CLI tool, only in development environment.
+# https://goframe.org/docs/cli
+gfcli:
+  gen:
+    dao:
+      - link: "sqlite::@file(xqk.db)"
+        descriptionTag: true
+        removePrefix: "xqk_" # 移除指定前缀
+        jsonCase: "snake"  # 可选值: "camel"(默认), "snake", "none"
+
+  docker:
+    build: "-a amd64 -s linux -p temp -ew"
+    tagPrefixes:
+      - my.image.pub/my-app
